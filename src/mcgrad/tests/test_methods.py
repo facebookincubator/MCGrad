@@ -601,6 +601,7 @@ def test_calibration_methods_use_weight_column_correctly(
     # just because in both cases it was fit with 0 rounds
     # TODO: understand why early stopping is not equivalent with/without weights
     if isinstance(model_unweighted, methods._BaseMCGrad):
+        # pyrefly: ignore [missing-attribute]
         assert len(model_weighted.mr) > 0
         assert len(model_unweighted.mr) > 0
 
@@ -3038,6 +3039,7 @@ def test_prepare_mcgrad_processed_data_matches_individual_operations(
         label_column_name="Label",
         weight_column_name=None,
         categorical_feature_column_names=cat_features,
+        # pyrefly: ignore [bad-argument-type]
         numerical_feature_column_names=num_features,
         is_fit_phase=True,
     )
@@ -3085,6 +3087,7 @@ def test_prepare_mcgrad_processed_data_with_weights(
         label_column_name="Label",
         weight_column_name="Weight",
         categorical_feature_column_names=["City", "Gender"],
+        # pyrefly: ignore [bad-argument-type]
         numerical_feature_column_names=None,
         is_fit_phase=True,
     )
@@ -3114,6 +3117,7 @@ def test_prepare_mcgrad_processed_data_presence_mask_with_nan_predictions(
         label_column_name="Label",
         weight_column_name=None,
         categorical_feature_column_names=["City", "Gender"],
+        # pyrefly: ignore [bad-argument-type]
         numerical_feature_column_names=None,
         is_fit_phase=True,
     )
@@ -3298,6 +3302,7 @@ def test_prepare_mcgrad_processed_data_presence_mask_with_out_of_bounds_predicti
         label_column_name="Label",
         weight_column_name=None,
         categorical_feature_column_names=["City", "Gender"],
+        # pyrefly: ignore [bad-argument-type]
         numerical_feature_column_names=None,
         is_fit_phase=True,
     )
@@ -3331,6 +3336,7 @@ def test_prepare_mcgrad_processed_data_presence_mask_with_missing_segment_featur
         label_column_name="Label",
         weight_column_name=None,
         categorical_feature_column_names=["City", "Gender"],
+        # pyrefly: ignore [bad-argument-type]
         numerical_feature_column_names=None,
         is_fit_phase=True,
     )
